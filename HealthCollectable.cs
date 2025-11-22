@@ -4,10 +4,11 @@ using UnityEngine;
 
 public class HealthCollectable : MonoBehaviour
 {
+    PlayerControllerNew playerController;
     void OnTriggerEnter2D(Collider2D other)
     {
-        PlayerControllerNew playerController = other.GetComponent<PlayerControllerNew>();
-        if (playerController != null )
+        playerController = GameObject.Find("Player").GetComponent<PlayerControllerNew>();
+        if (other.gameObject.CompareTag("Player"))
         {
             Destroy(gameObject);
             playerController.changeHealth(50);
